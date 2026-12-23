@@ -75,3 +75,76 @@ body.portable-forge #sidebar-content { flex:1; min-width:0; width:auto !importan
 body.portable-forge[data-portable-view=chat] #sidebar-tabs { display:none !important; }
 body.portable-forge[data-portable-view=sheet] .window-content { overflow:auto; }
 body.portable-forge .window-content nav.tabs { overflow-x:auto; }
+
+/* Foundry 14 can position the sidebar relative to a transformed UI column. */
+body.portable-forge:is([data-portable-view=chat],[data-portable-view=more]) #interface {
+  inset:0 auto auto 0 !important;
+  transform:none !important;
+  z-index:1000;
+}
+body.portable-forge:is([data-portable-view=chat],[data-portable-view=more]) #ui-right {
+  position:fixed !important;
+  inset:0 var(--pf-right) var(--pf-bottom) 0 !important;
+  width:auto !important; height:auto !important;
+  min-width:0 !important; max-width:none !important;
+  padding:0 !important; margin:0 !important;
+  transform:none !important; translate:none !important;
+}
+body.portable-forge:is([data-portable-view=chat],[data-portable-view=more]) #sidebar {
+  --sidebar-width:calc(100vw - var(--pf-right) - var(--pf-tabs,0px));
+  display:flex !important; flex-flow:row nowrap !important; justify-content:flex-start !important;
+  translate:none !important; padding:0 !important; gap:0 !important;
+  pointer-events:auto; overflow:hidden; z-index:1001;
+}
+body.portable-forge[data-portable-view=more] #sidebar { --pf-tabs:46px; }
+body.portable-forge[data-portable-view=more] #sidebar-tabs {
+  position:static !important; order:-1; transform:none !important;
+  flex:0 0 46px; width:46px; margin:0; max-height:100%; overflow-y:auto;
+}
+body.portable-forge:is([data-portable-view=chat],[data-portable-view=more]) #sidebar-content {
+  position:relative !important; inset:auto !important; transform:none !important;
+  translate:none !important; margin:0 !important; flex:1 1 0% !important;
+  min-width:0 !important; max-width:100% !important; height:100% !important;
+  overflow:auto; box-sizing:border-box;
+}
+body.portable-forge #sidebar-content :is(.sidebar-tab,#chat,#actors,#chat-log,#chat-form,.directory-list) {
+  min-width:0 !important; width:100% !important; max-width:100% !important;
+  margin-inline:0 !important; box-sizing:border-box; overflow-wrap:anywhere;
+}
+body.portable-forge #sidebar-content :is(.chat-message,.message-content,.directory-item,.editor) {
+  min-width:0; max-width:100%; box-sizing:border-box; overflow-wrap:anywhere;
+}
+body.portable-forge #sidebar-content .message-content { overflow-x:auto; }
+body.portable-forge #sidebar-content :is(.header-actions,.action-buttons) { flex-wrap:wrap; }
+
+/* Keep FoE controls and paper styling, with one continuous vertical scroll. */
+body.portable-forge[data-portable-view=sheet] .foe-rpg.actor .window-content {
+  min-height:0; overflow-y:auto !important;
+}
+body.portable-forge[data-portable-view=sheet] .foe-rpg.actor .window-content > .tab.active {
+  flex:0 0 auto; overflow:visible; height:auto;
+}
+body.portable-forge .foe-rpg.actor .window-content nav.tabs {
+  display:flex; flex-wrap:nowrap !important; flex:0 0 auto;
+  justify-content:flex-start; max-width:100%; overflow-x:auto;
+  overscroll-behavior-x:contain; scrollbar-width:thin;
+}
+body.portable-forge .foe-rpg.actor .window-content nav.tabs > * {
+  flex:none; white-space:nowrap; min-height:44px; display:flex; align-items:center;
+  padding-inline:10px; font-size:1.05rem;
+}
+body.portable-forge .foe-rpg.actor .tab h3:has([data-action]) {
+  flex-wrap:wrap; height:auto; gap:6px; white-space:normal;
+}
+body.portable-forge .foe-rpg.actor .tab h3 > [data-action] {
+  margin:0; white-space:normal; max-width:100%;
+}
+body.portable-forge .foe-rpg.actor .foe-header .resources {
+  grid-template-columns:repeat(auto-fit,minmax(min(165px,100%),1fr));
+  gap:6px 10px;
+}
+body.portable-forge .foe-rpg.actor .resources .res {
+  display:flex; flex-wrap:wrap; justify-content:space-between; gap:3px;
+}
+body.portable-forge .foe-rpg.actor .resources .meter { flex:0 0 100%; }
+body.portable-forge .foe-rpg.actor .resources .res-lbl { font-size:1rem; }

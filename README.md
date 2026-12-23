@@ -1,4 +1,4 @@
-# Portable Forge 0.2.0
+# Portable Forge 0.2.1
 
 Manifest instalacyjny Foundry VTT
 

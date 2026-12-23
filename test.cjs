@@ -5,7 +5,7 @@ const assert = require("node:assert/strict");
   const browser = await chromium.launch({ executablePath: "/usr/bin/chromium" });
   try {
     const page = await browser.newPage();
-    await page.setContent('<style>body{margin:0}#interface{position:fixed;inset:0}</style><canvas></canvas><div id="interface"><div id="sidebar"></div></div>');
+    await page.setContent('<style>body{margin:0}#interface{position:fixed;inset:0}</style><canvas></canvas><div id="interface"><div id="ui-right" style="transform:translateX(112px)"><div id="sidebar"><nav id="sidebar-tabs"></nav><div id="sidebar-content" style="min-width:520px;margin-left:100px"><div id="chat" style="min-width:500px"></div></div></div></div></div>');
     await page.evaluate(() => {
       const settings = {};
       window.Hooks = { on: () => {}, once: (_, callback) => callback() };
@@ -38,15 +38,21 @@ const assert = require("node:assert/strict");
     await nav("sheet").click();
     assert.equal(await page.evaluate(()=>ui.sidebar.activeTab),"actors");
     await page.evaluate(()=>game.user.character={sheet:{render(){
-      document.body.insertAdjacentHTML("beforeend",'<div class="application"><header class="window-header"></header></div>');
+      document.body.insertAdjacentHTML("beforeend",'<div class="application foe-rpg actor"><header class="window-header"></header><div class="window-content"><nav class="tabs" style="flex-wrap:wrap"><a>Stats</a><a>Combat</a><a>Inventory</a><a>Magic and Flight</a><a>Traits and Notes</a><a>Settings</a></nav><section class="tab active" style="min-height:1100px"></section></div></div>');
     }}});
     await nav("sheet").click();
     assert.equal((await page.locator(".application").boundingBox()).height,580);
+    await resize(423,842);
+    assert(await page.locator("nav.tabs").evaluate(el=>el.scrollWidth>el.clientWidth && el.firstChild.offsetTop===el.lastChild.offsetTop));
     await nav("chat").click();
     assert(await page.locator(".application").isHidden());
     assert.equal(await page.evaluate(()=>ui.sidebar.activeTab),"chat");
-    assert.equal((await page.locator("#sidebar").boundingBox()).height,580);
+    assert.deepEqual(await page.locator("#chat").boundingBox().then(({x,width})=>[x,width]),[0,423]);
+    assert.equal((await page.locator("#sidebar").boundingBox()).height,782);
     await nav("more").click();
+    assert.deepEqual(await page.locator("#sidebar-content").boundingBox().then(({x,width})=>[x,width]),[46,377]);
+    await resize(842,423);
+    assert.equal((await page.locator("#sidebar-content").boundingBox()).width,728);
     assert.equal(await page.evaluate(()=>ui.sidebar.activeTab),"actors");
     await nav("map").click();
     await resize(720, 640);
