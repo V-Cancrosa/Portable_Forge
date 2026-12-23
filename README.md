@@ -1,9 +1,19 @@
-# Portable Forge 0.1.1
+# Portable Forge 0.2.0
 
-Prototyp dla Foundry VTT od wersji 12. Rozpakuj archiwum do Data/modules/portable-forge tak, aby module.json był bezpośrednio w tym folderze. Uruchom ponownie Foundry i włącz moduł w świecie. Na The Forge użyj importu własnego modułu, jeśli jest dostępny na Twoim koncie.
+Manifest instalacyjny Foundry VTT
 
-Poniżej 900 px szerokości okna lub ekranu w prawym dolnym rogu pojawia się Mobile. Kliknij, aby zmniejszyć interfejs. PC przywraca zwykły widok również po obrocie telefonu. Odświeżenie strony resetuje tryb. Próg i skalę ustawisz lokalnie w ustawieniach modułu. Domyślnie skala rośnie wraz z szerokością okna od 60% do 100%. Suwak korekty pozwala zmieniać ją ręcznie w punktach procentowych.
+https://raw.githubusercontent.com/V-Cancrosa/Portable_Forge/main/module.json
 
-Moduł działa po załadowaniu świata. Skaluje #interface do proporcji okna, w tym 9:16. Nie zmienia mapy, logowania, gestów ani osobnych okien kart postaci. Inne moduły zmieniające #interface mogą wpływać na wynik.
+Po załadowaniu świata w oknie węższym niż 900 px pojawi się kółko Mobile. Próg i korektę skali mapy ustawisz w opcjach modułu. Zwężenie okna ani obrót telefonu nie włącza trybu. Po odświeżeniu zaczynasz w widoku standardowym.
 
-Test makiety wymaga Node.js, pakietu playwright i Chromium w /usr/bin/chromium. Uruchom node test.cjs.
+Pasek PipBucka pojawia się po dotknięciu Mobile. W pionie jest na dole, w poziomie po prawej.
+
+- Mapa pokazuje scenę. Otwarte okna pozostają w tle.
+- Karta otwiera arkusz postaci gracza. MG ma pierwszeństwo wyboru przez zaznaczenie tokenu. Bez postaci i tokenu otwiera się katalog aktorów.
+- Czat pokazuje czat Foundry.
+- Więcej otwiera panel boczny na aktorach z dostępem do pozostałych zakładek.
+- PC przywraca zwykły widok.
+
+W foe-rpg 1.17.0 moduł lokalnie wyłącza starszy interfejs telefonu, również po obrocie. Nie zapisuje zmian w ustawieniu Phone mode. Po dezaktywacji modułu i przeładowaniu świata wraca zachowanie systemu. Portable Forge nie dodaje obsługi gestów mapy ani sterowania pauzą.
+
+Testy na makiecie DOM wymagają Playwright i /usr/bin/chromium. Uruchom node test.cjs. Testy nie zastępują próby w świecie Foundry.

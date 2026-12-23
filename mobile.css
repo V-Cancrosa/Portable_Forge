@@ -15,14 +15,63 @@
   touch-action: manipulation;
   cursor: pointer;
 }
-#portable-forge-toggle[hidden] { display: none; }
-#portable-forge-toggle[aria-pressed="true"] { background: #146055; }
+#portable-forge-toggle[hidden] { display: none !important; }
 
-/* Leave the game canvas and independent application windows untouched. */
-body.portable-forge #interface {
-  zoom: var(--portable-forge-scale);
-  width: calc(100vw / var(--portable-forge-scale));
-  height: calc(100dvh / var(--portable-forge-scale));
-  min-width: 0;
-  min-height: 0;
+#portable-forge-bar[hidden] { display:none !important; }
+body.portable-forge {
+  --pf-bottom: calc(60px + env(safe-area-inset-bottom, 0px));
+  --pf-right: 0px;
 }
+#portable-forge-bar {
+  position:fixed; inset:auto 0 0; height:var(--pf-bottom);
+  box-sizing:border-box; padding:0 0 env(safe-area-inset-bottom,0px);
+  display:grid; grid-template-columns:repeat(5,minmax(0,1fr));
+  background:linear-gradient(#1d211c,#0b0d0a); color:var(--pip,#4dff8a);
+  border-top:2px solid currentColor; z-index:2147483646; pointer-events:auto;
+}
+#portable-forge-bar button {
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:4px; height:auto; min-width:0; width:100%; margin:0; padding:0;
+  color:inherit; background:none; border:none; box-shadow:none;
+  font: bold clamp(10px,3vw,14px)/1 var(--foe-crt,monospace);
+  text-transform:uppercase; touch-action:manipulation;
+}
+#portable-forge-bar i { font-size:19px; margin:0; }
+#portable-forge-bar button[aria-pressed=true] {
+  background:radial-gradient(ellipse at bottom,#46ff892b,transparent);
+  text-shadow:0 0 7px currentColor; box-shadow:inset 0 2px currentColor;
+}
+#portable-forge-bar button[data-view=exit] { color:#ffda91; }
+@media (orientation:landscape) {
+  body.portable-forge { --pf-bottom:0px; --pf-right:calc(68px + env(safe-area-inset-right,0px)); }
+  #portable-forge-bar {
+    inset:0 0 0 auto; width:var(--pf-right); height:auto; border-top:none; border-left:2px solid;
+    padding:0 env(safe-area-inset-right,0px) 0 0;
+    grid-template-columns:1fr; grid-template-rows:repeat(5,1fr); overflow:auto;
+  }
+  #portable-forge-bar button { font-size:11px; min-height:42px; }
+}
+body.portable-forge #interface {
+  --pf-scale:var(--portable-forge-scale);
+  zoom:var(--pf-scale);
+  width:calc((100vw - var(--pf-right)) / var(--pf-scale));
+  height:calc((100dvh - var(--pf-bottom)) / var(--pf-scale));
+  min-width:0; min-height:0;
+}
+body.portable-forge:is([data-portable-view=more],[data-portable-view=chat]) #interface { --pf-scale:1; }
+body.portable-forge:not([data-portable-view=more],[data-portable-view=chat]) #sidebar,
+body.portable-forge:not([data-portable-view=map]) :is(#ui-left,#hotbar,#players,#scene-navigation),
+body.portable-forge:not([data-portable-view=sheet]) :is(.application,.window-app):has(> .window-header):not(.dialog,#sidebar,#interface *) {
+  display:none !important;
+}
+body.portable-forge:is([data-portable-view=more],[data-portable-view=chat]) #sidebar,
+body.portable-forge[data-portable-view=sheet] :is(.application,.window-app):has(> .window-header):not(.dialog,.minimized,#sidebar,#interface *) {
+  position:fixed !important; inset:0 var(--pf-right) var(--pf-bottom) 0 !important;
+  width:calc(100vw - var(--pf-right)) !important; height:calc(100dvh - var(--pf-bottom)) !important;
+  min-width:0 !important; min-height:0 !important; max-width:none !important; max-height:none !important;
+  margin:0 !important; transform:none !important; box-sizing:border-box;
+}
+body.portable-forge #sidebar-content { flex:1; min-width:0; width:auto !important; }
+body.portable-forge[data-portable-view=chat] #sidebar-tabs { display:none !important; }
+body.portable-forge[data-portable-view=sheet] .window-content { overflow:auto; }
+body.portable-forge .window-content nav.tabs { overflow-x:auto; }
