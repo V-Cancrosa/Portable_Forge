@@ -1,0 +1,28 @@
+#portable-forge-toggle {
+  position: fixed;
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  right: calc(12px + env(safe-area-inset-right));
+  z-index: 2147483647;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid #e6be79;
+  background: #23202c;
+  color: white;
+  font: bold 13px system-ui;
+  pointer-events: auto;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+#portable-forge-toggle[hidden] { display: none; }
+#portable-forge-toggle[aria-pressed="true"] { background: #146055; }
+
+/* Leave the game canvas and independent application windows untouched. */
+body.portable-forge #interface {
+  zoom: var(--portable-forge-scale);
+  width: calc(100vw / var(--portable-forge-scale));
+  height: calc(100dvh / var(--portable-forge-scale));
+  min-width: 0;
+  min-height: 0;
+}

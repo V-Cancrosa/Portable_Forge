@@ -1,0 +1,11 @@
+{
+  "id": "portable-forge",
+  "title": "Portable Forge",
+  "description": "Ręcznie przełączany widok mobilny interfejsu Foundry VTT.",
+  "version": "0.1.1",
+  "manifest": "https://raw.githubusercontent.com/V-Cancrosa/Portable_Forge/main/module.json",
+  "download": "https://raw.githubusercontent.com/V-Cancrosa/Portable_Forge/main/portable-forge.zip",
+  "compatibility": {"minimum": "12"},
+  "esmodules": ["mobile.js"],
+  "styles": ["mobile.css"]
+}
